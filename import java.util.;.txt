@@ -1,0 +1,107 @@
+import java.util.*;
+
+class Classroom {
+    private int roomNumber;
+    private boolean isBooked;
+
+    public Classroom(int roomNumber) {
+        this.roomNumber = roomNumber;
+        this.isBooked = false;
+    }
+
+    public boolean isBooked() {
+        return isBooked;
+    }
+
+    public void bookRoom() {
+        isBooked = true;
+    }
+
+    public void freeRoom() {
+        isBooked = false;
+    }
+
+    public int getRoomNumber() {
+        return roomNumber;
+    }
+}
+
+class Teacher {
+    private String name;
+
+    public Teacher(String name) {
+        this.name = name;
+    }
+
+    public String getName() {
+        return name;
+    }
+}
+
+abstract class SystemMenu {
+    abstract void showMenu();
+}
+
+class BookingSystem extends SystemMenu {
+    private List<Classroom> rooms = new ArrayList<>();
+
+    public BookingSystem() {
+        for (int i = 1; i <= 5; i++) {
+            rooms.add(new Classroom(i));
+        }
+    }
+
+    public void showMenu() {
+        System.out.println("1. Show Rooms");
+        System.out.println("2. Book Room");
+        System.out.println("3. Exit");
+    }
+
+    public void showRooms() {
+        for (Classroom room : rooms) {
+            System.out.println("Room " + room.getRoomNumber() +
+                    (room.isBooked() ? " [Booked]" : " [Free]"));
+        }
+    }
+
+    public void bookRoom(int roomNumber) {
+        for (Classroom room : rooms) {
+            if (room.getRoomNumber() == roomNumber) {
+                if (!room.isBooked()) {
+                    room.bookRoom();
+                    System.out.println("Room booked successfully!");
+                } else {
+                    System.out.println("Room already booked!");
+                }
+                return;
+            }
+        }
+        System.out.println("Invalid room number!");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        BookingSystem system = new BookingSystem();
+
+        System.out.println("===== Classroom Management System =====");
+       
+
+        while (true) {
+            system.showMenu();
+            System.out.print("Enter choice: ");
+            int choice = sc.nextInt();
+
+            if (choice == 1) {
+                system.showRooms();
+            } else if (choice == 2) {
+                System.out.print("Enter room number: ");
+                int room = sc.nextInt();
+                system.bookRoom(room);
+            } else if (choice == 3) {
+                break;
+            }
+        }
+    }
+}
